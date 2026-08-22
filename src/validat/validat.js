@@ -1,5 +1,3 @@
-const inputs = [...document.querySelectorAll(".card__input")];
-const btnSubmit = document.querySelector(".card__button");
 
 const isValidDay = (day)=>{
     const d = Number(day);
@@ -16,6 +14,7 @@ const isValidYear = (year)=>{
     const currentYear = new Date().getFullYear(); 
     return !isNaN(y) && y > 0 && y <= currentYear;
 }
+
 const isValidDate = ( yearEle,monthEle,dayEle)=>{
     let isValid = true ;
     const day = Number(dayEle.value);
@@ -53,45 +52,4 @@ const isValidDate = ( yearEle,monthEle,dayEle)=>{
     return isValid;
 }
 
-const  calcYear= (year , month , day )=>{
-  
-    const currentDate = new Date();
-    const birthDate = new Date(year , month - 1 , day);
-    const countDay = currentDate.getDate() - birthDate.getDate();
-    const countMonth = currentDate.getMonth() - birthDate.getMonth();
-    let totalYears = currentDate.getFullYear() - birthDate.getFullYear(); 
-    
-  if(countMonth < 0 || (countMonth === 0 && countDay < 0)){
-    totalYears -= 1;
-  }
-
-    return totalYears;
-
-}
-
-const clickHandler = ()=>{
-    const inputDay = document.querySelector('#day');
-    const inputMonth = document.querySelector('#month');
-    const inputYear = document.querySelector('#year');
-    const spanResult = document.querySelector('#result');
-    if(!isValidDate(inputYear ,inputMonth,inputDay)){
-        spanResult.textContent = "--";
-        return ;
-    }
-spanResult.textContent = calcYear(
-    Number(inputYear.value),
-    Number(inputMonth.value),
-    Number(inputDay.value)
-  );
-}
-
-btnSubmit.addEventListener("click" , ()=>{
-    clickHandler();
-})
-
-inputs.forEach((input) => {
-  input.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') clickHandler();
-  });
-});
-
+export {isValidDay , isValidMonth , isValidYear ,isValidDate};
